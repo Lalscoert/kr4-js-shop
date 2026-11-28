@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Карточка товара учебного интернет-магазина.">
+  <title>Товар 3 — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="order.html">Заявка</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current">Товар 3</span>
+    </nav>
+
+    <section class="section">
+      <article class="product-card">
+        <h1 class="product-card__title">Товар 3</h1>
+        <p class="product-card__description">Краткое описание товара.</p>
+        <p class="product-card__price">Цена: 2000 руб.</p>
+        <a class="button button--primary product-card__button" href="order.html">
+          Оставить заявку
+        </a>
+      </article>
+    </section>
+
+    <section class="section">
+  <div class="table-wrapper">
+    <table class="product-table">
+      <caption>Характеристики товара</caption>
+      <thead>
+        <tr>
+          <th scope="col">Параметр</th>
+          <th scope="col">Значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Категория</th>
+          <td>Учебный товар</td>
+        </tr>
+        <tr>
+          <th scope="row">Цена</th>
+          <td>1000 руб.</td>
+        </tr>
+        <tr>
+          <th scope="row">Наличие</th>
+          <td>В наличии</td>    
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="site-footer__inner">
+      <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </div>
+  </footer>
+</body>
+</html>
