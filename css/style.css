@@ -507,3 +507,11 @@ a:focus-visible {
   position: relative;
   padding-right: 100px;
 }
+
+.product-output {
+  padding: 16px;
+  overflow-x: auto;
+  color: #f9fafb;
+  background-color: #111827;
+  border-radius: 8px;
+}
