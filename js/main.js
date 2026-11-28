@@ -1,55 +1,135 @@
 console.log('Файл main.js подключён');
-console.log(product);
-console.table(product);
+console.log(products);
+console.table(products);
 
-function formatPrice(price) {
-  return `${price} руб.`;
+function getProductTitles(products) {
+  return products.map((product) => product.title);
 }
 
-console.log(formatPrice(product.price));
+const productTitles = getProductTitles(products);
 
-function calculateDiscount(price, discountPercent) {
-  return price * discountPercent / 100;
+console.log(productTitles);
+
+function getAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable);
 }
 
-const discountValue = calculateDiscount(product.price, product.discountPercent);
+const availableProducts = getAvailableProducts(products);
 
-console.log(discountValue);
+console.table(availableProducts);
 
-function calculateFinalPrice(price, discountPercent) {
-  const discountValue = calculateDiscount(price, discountPercent);
-  return price - discountValue;
-}
+function searchProducts(products, query) {
+  const normalizedQuery = query.trim().toLowerCase();
 
-const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-
-console.log(finalPrice);
-
-function getProductStatus(product) {
-  if (product.isAvailable) {
-    return 'В наличии';
+  if (normalizedQuery === '') {
+    return products;
   }
 
-  return 'Нет в наличии';
+  return products.filter((product) => {
+    return product.title.toLowerCase().includes(normalizedQuery);
+  });
 }
 
-console.log(getProductStatus(product));
+const searchResult = searchProducts(products, 'кофе');
 
-function createProductSummary(product) {
-  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-  const status = getProductStatus(product);
+console.table(searchResult);
 
-  return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+function filterProductsByCategory(products, category) {
+  if (category === 'all') {
+    return products;
+  }
+
+  return products.filter((product) => {
+    return product.category === category;
+  });
 }
 
-const productSummary = createProductSummary(product);
+const kitchenProducts = filterProductsByCategory(products, 'kitchen');
 
-console.log(productSummary);
+console.table(kitchenProducts);
+
+function sortProductsByPrice(products, direction = 'asc') {
+  const productsCopy = [...products];
+
+  if (direction === 'desc') {
+    return productsCopy.sort((a, b) => b.price - a.price);
+  }
+
+  return productsCopy.sort((a, b) => a.price - b.price);
+}
+
+console.table(sortProductsByPrice(products, 'asc'));
+console.table(sortProductsByPrice(products, 'desc'));
+
+function findProductById(products, id) {
+  return products.find((product) => product.id === id);
+}
+
+const selectedProduct = findProductById(products, 3);
+
+if (selectedProduct) {
+  console.log(`Найден товар: ${selectedProduct.title}`);
+} else {
+  console.log('Товар не найден');
+}
+
+function calculateTotalPrice(products) {
+  return products.reduce((sum, product) => {
+    return sum + product.price;
+  }, 0);
+}
+
+const totalPrice = calculateTotalPrice(products);
+
+console.log(totalPrice);
+
+function countAvailableProducts(products) {
+  return products.filter((product) => product.isAvailable).length;
+}
+
+const availableCount = countAvailableProducts(products);
+
+console.log(availableCount);
+
+function calculateAveragePrice(products) {
+  if (products.length === 0) {
+    return 0;
+  }
+
+  const totalPrice = calculateTotalPrice(products);
+  return Math.round(totalPrice / products.length);
+}
+
+const averagePrice = calculateAveragePrice(products);
+
+console.log(averagePrice);
+
+function getPreparedProducts(products, query, category, sortDirection) {
+  let result = [...products];
+
+  result = searchProducts(result, query);
+  result = filterProductsByCategory(result, category);
+  result = sortProductsByPrice(result, sortDirection);
+
+  return result;
+}
+
+const preparedProducts = getPreparedProducts(products, 'ко', 'kitchen', 'asc');
+
+console.table(preparedProducts);
 
 const messageElement = document.querySelector('.js-message');
 const productOutputElement = document.querySelector('.product-output');
 
-if (messageElement && productOutputElement) {
-  messageElement.textContent = 'JavaScript подключён корректно.';
-  productOutputElement.textContent = productSummary;
+if (messageElement) {
+  messageElement.textContent = 'Массив товаров и функции обработки данных подключены.';
+}
+
+if (productOutputElement) {
+  productOutputElement.textContent = [
+    `Всего товаров: ${products.length}`,
+    `Товаров в наличии: ${countAvailableProducts(products)}`,
+    `Средняя цена: ${calculateAveragePrice(products)} руб.`,
+    `Результатов поиска "ко": ${searchProducts(products, 'ко').length}`
+  ].join('\n');
 }
