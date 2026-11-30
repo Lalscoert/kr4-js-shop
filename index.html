@@ -5,35 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Учебный frontend-проект интернет-магазина.">
   <title>Учебный интернет-магазин</title>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/product.js" defer></script>
   <script src="js/modal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заявка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
@@ -42,11 +36,9 @@
   <main id="main" tabindex="-1">
     <section class="hero">
       <h1>Учебный интернет-магазин</h1>
-      <p>
-        Это стартовая страница учебного frontend-проекта.
+      <p>Это стартовая страница учебного frontend-проекта.
         В дальнейшем на её основе будет разработан многостраничный сайт
-        интернет-магазина или каталога услуг.
-      </p>
+        интернет-магазина или каталога услуг.</p>
       <a class="button button--primary" href="#popular">Перейти к товарам</a>
     </section>
 
@@ -62,112 +54,15 @@
 
     <section class="section" id="popular">
       <h2>Популярные товары</h2>
-
-      <div class="products-grid">
-        <article class="product-card">
- <img
-  class="product-card__image"
-  src="images/product-1.png"
-  srcset="images/product-1.png 640w"
-  sizes="(max-width: 639px) 100vw,
-         (max-width: 1023px) 50vw,
-         33vw"
-  alt="Учебный товар 1"
-  loading="lazy"
->
-
-  <h3 class="product-card__title">Товар 1</h3>
-  <p class="product-card__description">
-    Краткое описание учебного товара.
-  </p>
-  <p class="product-card__price">Цена: 1000 руб.</p>
-
-  <div class="product-card__actions">
-    <a class="button button--primary" href="product.html">
-      Подробнее
-    </a>
-
-    <button
-      class="button button--primary product-card__button"
-      type="button"
-      data-product="Товар 1"
-    >
-      Заказать
-    </button>
-  </div>
-</article>
-
-<article class="product-card">
-  <img
-    class="product-card__image"
-    src="images/product-2.png"
-    alt="Учебный товар 2"
-  >
-
-  <h3 class="product-card__title">Товар 2</h3>
-  <p class="product-card__description">
-    Краткое описание учебного товара.
-  </p>
-  <p class="product-card__price">Цена: 1500 руб.</p>
-
-  <div class="product-card__actions">
-    <a class="button button--primary" href="product-2.html">
-      Подробнее
-    </a>
-
-    <button
-      class="button button--primary product-card__button"
-      type="button"
-      data-product="Товар 2"
-    >
-      Заказать
-    </button>
-  </div>
-</article>
-
-<article class="product-card">
-  <img
-    class="product-card__image"
-    src="images/product-3.png"
-    alt="Учебный товар 3"
-  >
-
-  <h3 class="product-card__title">Товар 3</h3>
-  <p class="product-card__description">
-    Краткое описание учебного товара.
-  </p>
-  <p class="product-card__price">Цена: 2000 руб.</p>
-
-  <div class="product-card__actions">
-    <a class="button button--primary" href="product-3.html">
-      Подробнее
-    </a>
-
-    <button
-      class="button button--primary product-card__button"
-      type="button"
-      data-product="Товар 3"
-    >
-      Заказать
-    </button>
-  </div>
-</article>
-  </div>
+      <div class="products-grid" id="popular-products"></div>
     </section>
 
     <aside class="aside-info">
       <h2>Информация для студентов</h2>
-      <p>
-        На следующих практических занятиях этот проект будет расширяться:
+      <p>На следующих практических занятиях этот проект будет расширяться:
         появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-        БЭМ-структура и адаптивная версия сайта.
-      </p>
+        БЭМ-структура и адаптивная версия сайта.</p>
     </aside>
-    <section class="section js-check" aria-labelledby="js-check-title">
-      <h2 id="js-check-title">Проверка JavaScript</h2>
-      <p class="js-message">JavaScript пока не выполнился.</p>
-      <pre class="product-output"></pre>
-    </section>
   </main>
 
   <footer class="site-footer" id="contacts">
@@ -185,54 +80,23 @@
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-name">Имя</label>
-        <input
-          class="order-form__input"
-          id="order-name"
-          name="name"
-          type="text"
-          placeholder="Введите ваше имя"
-          minlength="2"
-          autocomplete="given-name"
-          required
-        >
+        <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
       </div>
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-email">E-mail</label>
-        <input
-          class="order-form__input"
-          id="order-email"
-          name="email"
-          type="email"
-          placeholder="example@mail.ru"
-          autocomplete="email"
-          required
-        >
+        <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
       </div>
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-phone">Телефон</label>
-        <input
-          class="order-form__input"
-          id="order-phone"
-          name="phone"
-          type="tel"
-          inputmode="tel"
-          placeholder="+7 (900) 000-00-00"
-          pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
-          required
-        >
+        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
         <small>Формат: +7 (900) 000-00-00</small>
       </div>
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-date">Дата связи</label>
-        <input
-          class="order-form__input"
-          id="order-date"
-          name="date"
-          type="date"
-        >
+        <input class="order-form__input" id="order-date" name="date" type="date">
       </div>
 
       <div class="order-form__field">
@@ -247,42 +111,23 @@
 
       <div class="order-form__field">
         <label class="order-form__label" for="order-comment">Комментарий</label>
-        <textarea
-          class="order-form__textarea"
-          id="order-comment"
-          name="comment"
-          rows="4"
-          placeholder="Укажите дополнительную информацию"
-        ></textarea>
+        <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
       </div>
 
       <div class="order-form__field">
         <label class="order-form__label">
-          <input
-            class="order-form__input"
-            id="order-agreement"
-            name="agreement"
-            type="checkbox"
-            required
-          >
+          <input class="order-form__input" id="order-agreement" name="agreement" type="checkbox" required>
           Я согласен на обработку данных
         </label>
       </div>
 
       <div class="order-form__actions">
-        <button class="button button--secondary" type="button" id="close-order-dialog">
-          Закрыть
-        </button>
-
-        <button class="button button--primary" type="submit">
-          Отправить заявку
-        </button>
+        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
+        <button class="button button--primary" type="submit">Отправить заявку</button>
       </div>
     </form>
   </dialog>
 
-  <p class="success-message" id="success-message" hidden>
-    Форма успешно отправлена!
-  </p>
+  <p class="success-message" id="success-message" hidden>Форма успешно отправлена!</p>
 </body>
 </html>

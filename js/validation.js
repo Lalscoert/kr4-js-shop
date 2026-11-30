@@ -92,10 +92,7 @@ if (orderForm) {
       validateAgreement()
     ];
 
-    formMessage.classList.remove(
-      'form-message--success',
-      'form-message--error'
-    );
+    formMessage.classList.remove('form-message--success', 'form-message--error');
 
     if (!results.every(Boolean)) {
       formMessage.textContent = 'Проверьте поля формы.';
@@ -114,4 +111,10 @@ if (orderForm) {
   phoneInput.addEventListener('input', validatePhone);
   productInput.addEventListener('change', validateProduct);
   agreementInput.addEventListener('change', validateAgreement);
+
+  const id = new URLSearchParams(window.location.search).get('id');
+
+  if (id && Array.from(productInput.options).some(option => option.value === id && !option.disabled)) {
+    productInput.value = id;
+  }
 }

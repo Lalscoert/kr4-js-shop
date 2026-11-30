@@ -76,6 +76,14 @@ function createProductCard(product) {
   status.classList.add('product-card__status');
   status.textContent = product.isAvailable ? 'В наличии' : 'Нет в наличии';
 
+  const actions = document.createElement('div');
+  actions.classList.add('product-card__actions');
+
+  const details = document.createElement('a');
+  details.classList.add('button', 'button--primary');
+  details.href = `product.html?id=${product.id}`;
+  details.textContent = 'Подробнее';
+
   const button = document.createElement('button');
   button.classList.add('button', 'button--primary', 'product-card__button');
   button.type = 'button';
@@ -88,7 +96,8 @@ function createProductCard(product) {
     button.textContent = 'Недоступно';
   }
 
-  card.append(title, description, price, status, button);
+  actions.append(details, button);
+  card.append(title, description, price, status, actions);
 
   return card;
 }
@@ -144,7 +153,7 @@ if (productsContainer) {
   productsContainer.addEventListener('click', (event) => {
     const button = event.target.closest('[data-action="add-to-cart"]');
 
-    if (!button) {
+    if (!button || button.disabled) {
       return;
     }
 
