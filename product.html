@@ -3,34 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Карточка товара учебного интернет-магазина.">
-  <title>Товар 1 — Учебный интернет-магазин</title>
+  <meta name="description" content="Карточка товара интернет-магазина.">
+  <title>Товар — ShopProject</title>
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="js/data.js" defer></script>
+  <script src="js/product.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">ShopProject</a>
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">Главная</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="order.html">Заявка</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
-          </li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
@@ -38,49 +33,66 @@
 
   <main id="main" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="index.html">Главная</a> /
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current">Товар 1</span>
+      <span class="breadcrumbs__current" id="product-breadcrumb" aria-current="page">Товар</span>
     </nav>
 
-    <section class="section">
-      <article class="product-card">
-        <h1 class="product-card__title">Товар 1</h1>
-        <p class="product-card__description">Краткое описание товара.</p>
-        <p class="product-card__price">Цена: 1000 руб.</p>
-        <a class="button button--primary product-card__button" href="order.html">
-          Оставить заявку
-        </a>
-      </article>
+    <section class="section product-details" id="product-details" hidden>
+      <div class="product-details__main">
+        <img class="product-details__image" id="detail-image" alt="" hidden>
+
+        <div class="product-details__info">
+          <h1 id="detail-title"></h1>
+          <p id="detail-description"></p>
+          <p id="detail-rating"></p>
+          <p class="product-details__price" id="detail-price"></p>
+          <p id="detail-status"></p>
+          <a class="button button--primary" id="detail-order" href="order.html">Оставить заявку</a>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="product-table">
+          <caption>Характеристики товара</caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Значение</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Категория</th>
+              <td id="detail-category"></td>
+            </tr>
+            <tr>
+              <th scope="row">Цена</th>
+              <td id="detail-table-price"></td>
+            </tr>
+            <tr>
+              <th scope="row">Рейтинг</th>
+              <td id="detail-table-rating"></td>
+            </tr>
+            <tr>
+              <th scope="row">Скидка</th>
+              <td id="detail-discount"></td>
+            </tr>
+            <tr>
+              <th scope="row">Наличие</th>
+              <td id="detail-table-status"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="section">
-  <div class="table-wrapper">
-    <table class="product-table">
-      <caption>Характеристики товара</caption>
-      <thead>
-        <tr>
-          <th scope="col">Параметр</th>
-          <th scope="col">Значение</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Категория</th>
-          <td>Учебный товар</td>
-        </tr>
-        <tr>
-          <th scope="row">Цена</th>
-          <td>1000 руб.</td>
-        </tr>
-        <tr>
-          <th scope="row">Наличие</th>
-          <td>В наличии</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+    <section class="section" id="product-not-found" hidden>
+      <h1>Товар не найден</h1>
+      <a class="button button--primary" href="catalog.html">Вернуться в каталог</a>
+    </section>
   </main>
 
   <footer class="site-footer" id="contacts">
